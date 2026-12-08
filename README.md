@@ -25,9 +25,14 @@ LlanquihueTourApp/
 │   └── main/
 │       ├── java/
 │       │   ├── data/
+│       │   │   ├── GestorServicios.java
 │       │   │   ├── GestorTours.java
 │       │   │   └── GestorTrabajadores.java
 │       │   ├── model/
+│       │   │   ├── ExcursionCultural.java
+│       │   │   ├── PaseoLacustre.java
+│       │   │   ├── RutaGastronomica.java
+│       │   │   ├── ServicioTuristico.java
 │       │   │   ├── Tour.java
 │       │   │   └── Trabajadores.java
 │       │   └── ui/
@@ -44,16 +49,27 @@ LlanquihueTourApp/
 
 | Clase | Paquete | Descripción |
 |---|---|---|
-| `Main` | `ui` | Inicia la aplicación, carga los datos y muestra el menú principal. |
+| `Main` | `ui` | Inicia la aplicación, crea la colección de servicios y muestra el menú principal. |
 | `Menu` | `ui` | Presenta las opciones por consola y coordina las acciones de tours y trabajadores. |
-| `Tour` | `model` | Representa un tour con nombre, ciudad, tipo y precio. Incluye validaciones y formato de visualización. |
-| `Trabajadores` | `model` | Representa a un trabajador con nombre, rol y RUT. Incluye validaciones y formato de visualización. |
+| `ServicioTuristico` | `model` | Clase base con la información común de un servicio turístico y el método `mostrarInformacion()`. |
+| `RutaGastronomica` | `model` | Subclase de `ServicioTuristico` que incorpora el número de paradas. |
+| `PaseoLacustre` | `model` | Subclase de `ServicioTuristico` que incorpora el tipo de embarcación. |
+| `ExcursionCultural` | `model` | Subclase de `ServicioTuristico` que incorpora el lugar histórico. |
+| `Tour` | `model` | Representa un tour con nombre, ciudad, tipo y precio. |
+| `Trabajadores` | `model` | Representa a un trabajador con nombre, rol y RUT. |
+| `GestorServicios` | `data` | Crea servicios turísticos de prueba y entrega una colección de tipo `List<ServicioTuristico>`. |
 | `GestorTours` | `data` | Lee los tours desde `tours.txt` y guarda nuevos registros. |
 | `GestorTrabajadores` | `data` | Lee, agrega y elimina trabajadores en `trabajadores.txt`. |
-
 ---
 
 ## ✨ Funcionalidades
+
+### Servicios Turisticos
+
+- Representar rutas gastronómicas, paseos lacustres y excursiones culturales mediante una jerarquía de clases.
+- Crear seis servicios de prueba en `GestorServicios`.
+- Almacenar los distintos tipos de servicio en una colección `List<ServicioTuristico>`.
+- Recorrer la colección desde `Main` y mostrar la información mediante `mostrarInformacion()`.
 
 ### Tours
 
@@ -130,7 +146,7 @@ El nombre y el rol no pueden estar vacíos. El RUT debe respetar el formato vali
 
 **Repositorio GitHub:** https://github.com/Taa-aaT/Llanquihue-Tour2
 
-**Fecha de entrega:** 23/11/2026
+**Fecha de entrega:** 07/12/2026
 
 ---
 

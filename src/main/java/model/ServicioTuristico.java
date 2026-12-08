@@ -1,5 +1,5 @@
 package model;
-
+//1:27:00 clase por ver
 public class ServicioTuristico {
 
     private final String nombre;
@@ -23,9 +23,13 @@ public class ServicioTuristico {
 
     @Override
     public String toString() {
-        return "ServicioTuristico{" +
+        return "Servicio Turistico: " +
                 "Nombre = '" + nombre + '\'' +
-                ", Duracion en horas=" + duracionHoras +
-                '}';
+                ", Duracion en horas=" + duracionHoras;
     }
+
+    //SEMANA 7
+
+    public void mostrarInformacion(){
+        System.out.println("Servicio turistico: " + this.toString());}
 }
