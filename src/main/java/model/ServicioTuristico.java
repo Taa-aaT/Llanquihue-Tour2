@@ -5,12 +5,11 @@ public class ServicioTuristico {
     private final String nombre;
     private final double duracionHoras;
 
-    public ServicioTuristico() {
-        this.nombre = "sin nombre";
-        this.duracionHoras = 0;
-    }
-
-    public ServicioTuristico(String nombre, double duracionHoras){
+    public ServicioTuristico(String nombre, double duracionHoras) {
+        if (nombre == null || nombre.isBlank()){
+            throw new IllegalArgumentException("El nombre no puede estar vacío.");}
+        if (duracionHoras <= 0) {
+            throw new IllegalArgumentException("La duracion en horas debe ser mayor a 0");}
         this.nombre = nombre;
         this.duracionHoras = duracionHoras;
     }

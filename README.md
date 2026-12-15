@@ -11,9 +11,9 @@
 
 ## 📘 Descripción general
 
-Llanquihue Tour es una aplicación de consola desarrollada en Java para la asignatura **Desarrollo Orientado a Objetos I**. Representa una agencia turística ficticia de la Región de Los Lagos y permite consultar y administrar tours y trabajadores relacionados con la empresa.
+Llanquihue Tour es una aplicación desarrollada en Java para la asignatura **Desarrollo Orientado a Objetos I**. Representa una agencia turística ficticia de la Región de Los Lagos y permite gestionar servicios turísticos, tours, trabajadores y entidades relacionadas con la agencia.
 
-El programa carga los datos desde archivos de texto y los almacena en colecciones `ArrayList`. El menú permite listar y filtrar tours, agregar tours, listar trabajadores, añadir trabajadores y eliminar trabajadores por RUT. Las clases de modelo validan los datos ingresados y los gestores guardan los cambios en los archivos correspondientes.
+El proyecto aplica clases, herencia, composición, interfaces y polimorfismo. Para la actividad de la semana 8, incorpora una interfaz gráfica con `JFrame` y `JOptionPane` que permite registrar clientes, guías turísticos, vehículos y colaboradores externos, además de consultar sus resúmenes.
 
 ---
 
@@ -25,19 +25,31 @@ LlanquihueTourApp/
 │   └── main/
 │       ├── java/
 │       │   ├── data/
+│       │   │   ├── GestorEntidades.java
 │       │   │   ├── GestorServicios.java
 │       │   │   ├── GestorTours.java
 │       │   │   └── GestorTrabajadores.java
 │       │   ├── model/
-│       │   │   ├── ExcursionCultural.java
-│       │   │   ├── PaseoLacustre.java
-│       │   │   ├── RutaGastronomica.java
+│       │   │   ├── Registrable.java
 │       │   │   ├── ServicioTuristico.java
+│       │   │   ├── RutaGastronomica.java
+│       │   │   ├── PaseoLacustre.java
+│       │   │   ├── ExcursionCultural.java
 │       │   │   ├── Tour.java
-│       │   │   └── Trabajadores.java
+│       │   │   ├── Trabajadores.java
+│       │   │   └── entidades/
+│       │   │       ├── Cliente.java
+│       │   │       ├── ColaboradorExterno.java
+│       │   │       ├── Direccion.java
+│       │   │       ├── GuiaTuristico.java
+│       │   │       ├── Persona.java
+│       │   │       ├── RecursoAgencia.java
+│       │   │       └── Vehiculo.java
 │       │   └── ui/
 │       │       ├── Main.java
-│       │       └── Menu.java
+│       │       ├── MainVentana.java
+│       │       ├── Menu.java
+│       │       └── Ventana.java
 │       └── resources/
 │           ├── tours.txt
 │           └── trabajadores.txt
@@ -49,27 +61,47 @@ LlanquihueTourApp/
 
 | Clase | Paquete | Descripción |
 |---|---|---|
-| `Main` | `ui` | Inicia la aplicación, crea la colección de servicios y muestra el menú principal. |
-| `Menu` | `ui` | Presenta las opciones por consola y coordina las acciones de tours y trabajadores. |
-| `ServicioTuristico` | `model` | Clase base con la información común de un servicio turístico y el método `mostrarInformacion()`. |
-| `RutaGastronomica` | `model` | Subclase de `ServicioTuristico` que incorpora el número de paradas. |
-| `PaseoLacustre` | `model` | Subclase de `ServicioTuristico` que incorpora el tipo de embarcación. |
-| `ExcursionCultural` | `model` | Subclase de `ServicioTuristico` que incorpora el lugar histórico. |
+| `MainVentana` | `ui` | Inicia la interfaz gráfica de la semana 8. |
+| `Ventana` | `ui` | Muestra la ventana principal, permite registrar entidades y consultar sus resúmenes. |
+| `Main` | `ui` | Inicia la aplicación de consola de las semanas anteriores. |
+| `Menu` | `ui` | Presenta las opciones de consola para tours y trabajadores. |
+| `Registrable` | `model` | Define el método `mostrarResumen()` para las entidades que se pueden registrar. |
+| `Persona` | `model.entidades` | Clase base para personas; contiene nombre, RUT y una dirección. |
+| `Direccion` | `model.entidades` | Representa la dirección asociada a una persona. |
+| `Cliente` | `model.entidades` | Representa un cliente y entrega su resumen mediante `Registrable`. |
+| `GuiaTuristico` | `model.entidades` | Representa un guía turístico y entrega su resumen mediante `Registrable`. |
+| `RecursoAgencia` | `model.entidades` | Clase base para los recursos de la agencia. |
+| `Vehiculo` | `model.entidades` | Representa un vehículo de la agencia y entrega su resumen mediante `Registrable`. |
+| `ColaboradorExterno` | `model.entidades` | Representa un colaborador externo y entrega su resumen mediante `Registrable`. |
+| `GestorEntidades` | `data` | Administra una colección `ArrayList<Registrable>`, distingue los tipos con `instanceof` y prepara sus resúmenes. |
+| `ServicioTuristico` | `model` | Clase base de la jerarquía de servicios turísticos. |
+| `RutaGastronomica` | `model` | Servicio turístico con número de paradas. |
+| `PaseoLacustre` | `model` | Servicio turístico con tipo de embarcación. |
+| `ExcursionCultural` | `model` | Servicio turístico con lugar histórico. |
 | `Tour` | `model` | Representa un tour con nombre, ciudad, tipo y precio. |
 | `Trabajadores` | `model` | Representa a un trabajador con nombre, rol y RUT. |
-| `GestorServicios` | `data` | Crea servicios turísticos de prueba y entrega una colección de tipo `List<ServicioTuristico>`. |
-| `GestorTours` | `data` | Lee los tours desde `tours.txt` y guarda nuevos registros. |
+| `GestorServicios` | `data` | Crea y muestra servicios turísticos de prueba. |
+| `GestorTours` | `data` | Lee tours desde `tours.txt` y guarda nuevos registros. |
 | `GestorTrabajadores` | `data` | Lee, agrega y elimina trabajadores en `trabajadores.txt`. |
+
 ---
 
 ## ✨ Funcionalidades
 
-### Servicios Turisticos
+### Entidades de la agencia
+
+- Registrar clientes y guías turísticos.
+- Registrar vehículos y colaboradores externos.
+- Mostrar el resumen de la entidad recién ingresada en la ventana principal.
+- Consultar la lista completa de entidades.
+- Guardar las entidades en una colección `ArrayList<Registrable>`.
+- Diferenciar tipos de entidades usando `instanceof`.
+
+### Servicios turísticos
 
 - Representar rutas gastronómicas, paseos lacustres y excursiones culturales mediante una jerarquía de clases.
-- Crear seis servicios de prueba en `GestorServicios`.
-- Almacenar los distintos tipos de servicio en una colección `List<ServicioTuristico>`.
-- Recorrer la colección desde `Main` y mostrar la información mediante `mostrarInformacion()`.
+- Crear servicios de prueba en `GestorServicios`.
+- Recorrer los servicios y mostrar su información mediante `mostrarInformacion()`.
 
 ### Tours
 
@@ -91,18 +123,13 @@ LlanquihueTourApp/
 - JDK compatible con la versión configurada en `pom.xml`.
 - IntelliJ IDEA u otro entorno compatible con Maven.
 
-Para ejecutar el proyecto:
+Para ejecutar la interfaz gráfica de la semana 8:
 
-1. Clona el repositorio:
+1. Abre la carpeta del proyecto en IntelliJ IDEA y espera a que Maven cargue la configuración.
+2. Ejecuta `MainVentana.java`, ubicado en el paquete `ui`.
+3. Usa los botones de la ventana para agregar personas o recursos y consultar la lista completa.
 
-   ```bash
-   git clone https://github.com/Taa-aaT/Llanquihue-Tour2.git
-   ```
-
-2. Abre la carpeta del proyecto en IntelliJ IDEA y espera a que Maven cargue la configuración.
-3. Verifica que `tours.txt` y `trabajadores.txt` estén en `src/main/resources/`.
-4. Ejecuta `Main.java`, ubicado en el paquete `ui`.
-5. Usa las opciones que aparecen en la consola.
+Para ejecutar la aplicación de consola de las semanas anteriores, ejecuta `Main.java`, ubicado en el paquete `ui`.
 
 ---
 
