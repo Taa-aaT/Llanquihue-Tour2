@@ -173,7 +173,7 @@ El nombre y el rol no pueden estar vacíos. El RUT debe respetar el formato vali
 
 **Repositorio GitHub:** https://github.com/Taa-aaT/Llanquihue-Tour2
 
-**Fecha de entrega:** 07/12/2026
+**Fecha de entrega:** 14/12/2026
 
 ---
 
